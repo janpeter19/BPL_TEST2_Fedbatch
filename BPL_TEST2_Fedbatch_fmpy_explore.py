@@ -7,6 +7,7 @@
 # 2026-09-18 - Brought numpy back here since used in several notebooks
 # 2026-09-26 - Change indentaiton from 3 spaces to 4 using black
 # 2026-10-16 - Added clean-up section at the end
+# 2026-12-08 - Modified describe_parts() by eliminating the parametr model_list_minimum
 #------------------------------------------------------------------------------------------------------------------
 
 #------------------------------------------------------------------------------------------------------------------
@@ -173,7 +174,7 @@ def describe(name, decimals=3):
       print(S_description, 'index = ', S, 'molecular weight = ', S_mw, 'Da')
   
    elif name in ['parts']:
-      describe_parts(component_list_minimum)
+      describe_parts()
       
    elif name in ['MSL']:
       describe_MSL()
@@ -193,8 +194,8 @@ FMU_explore_info()
 #------------------------------------------------------------------------------------------------------------------
 
 del parValue, parLocation, parCheck, keyVariables
-del model_description, fmu_model, fmu_process_diagram
+del fmu_model, fmu_process_diagram, component_list_minimum
 del MSL_usage, MSL_version, BPL_version
-del opts_std, simulationTime, timeDiscreteStates
+del opts_std, simulationTime, time_discrete_states
 del flag_type, flag_vendor
 del lines

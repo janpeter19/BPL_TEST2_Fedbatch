@@ -5,6 +5,7 @@
 # 2026-09-09 - Drop global prevFinalTime and let it be just interal to fmu_explore_fmpy
 # 2026-09-17 - Decrease the framework to what is necessary and move matlotlib to the other setup-file
 # 2026-09-26 - Change indentaiton from 3 spaces to 4
+# 2026-12-08 - Change to time_discrete_states, section Clean-up at the end with delte model, change to model
 #------------------------------------------------------------------------------------------------------------------
 
 #--------------------------------------------------------------------------------------------------
@@ -31,7 +32,7 @@ if platform.system() == 'Windows':
     flag_vendor = 'JM'
     flag_type = 'CS'
     fmu_model ='BPL_TEST2_Fedbatch_windows_jm_cs.fmu'   
-    model_description = read_model_description(fmu_model)     
+    model = read_model_description(fmu_model)     
 elif platform.system() == 'Linux':
     flag_vendor = 'OM'
     flag_type = 'ME'
@@ -41,7 +42,7 @@ elif platform.system() == 'Linux':
             fmu_model ='BPL_TEST2_Fedbatch_linux_om_cs.fmu'    
         if flag_type in ['ME','me']:         
             fmu_model ='BPL_TEST2_Fedbatch_linux_om_me.fmu' 
-        model_description = read_model_description(fmu_model)   
+        model = read_model_description(fmu_model)   
     else:
         print('There is no FMU for this platform')
 
@@ -55,7 +56,7 @@ else:
   
 # Provide various MSL and BPL versions
 if flag_vendor in ['JM', 'jm']:
-    constants = [v for v in model_description.modelVariables if v.causality == 'local'] 
+    constants = [v for v in model.modelVariables if v.causality == 'local'] 
     MSL_usage = [x[1] for x in [(constants[k].name, constants[k].start) for k in range(len(constants))] if 'MSL.usage' in x[0]][0]   
     MSL_version = [x[1] for x in [(constants[k].name, constants[k].start) for k in range(len(constants))] if 'MSL.version' in x[0]][0]
     BPL_version = [x[1] for x in [(constants[k].name, constants[k].start) for k in range(len(constants))] if 'BPL.version' in x[0]][0] 
@@ -70,7 +71,7 @@ else:
 simulationTime = 5.0
 
 # Dictionary of time discrete states
-timeDiscreteStates = {}
+time_discrete_states = {}
 
 # Define a minimal compoent list of the model as a starting point for describe('parts')
 component_list_minimum = ['bioreactor', 'bioreactor.culture']
@@ -144,3 +145,9 @@ ax = []
 
 # Create list of pens for the diagrams
 lines = ['-','--',':','-.']
+
+#------------------------------------------------------------------------------------------------------------------
+#  Clean-up
+#------------------------------------------------------------------------------------------------------------------
+
+del model
