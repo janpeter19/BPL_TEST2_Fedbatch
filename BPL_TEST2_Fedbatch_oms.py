@@ -3,6 +3,7 @@
 # -------------------------------------------------------------------------------------------------
 # 2026-10-01 - Created
 # 2026-10-06 - Added parameter options although empty list
+# 2026-12-09 - Change to time_discrete_states
 # -------------------------------------------------------------------------------------------------   
 
 # -------------------------------------------------------------------------------------------------
@@ -62,7 +63,7 @@ else:
 simulationTime = 20.0
 
 # Dictionary of time discrete states
-timeDiscreteStates = {}
+time_discrete_states = {}
 
 # Define a minimal compoent list of the model as a starting point for describe('parts')
 component_list_minimum = ["bioreactor", "bioreactor.culture"]
